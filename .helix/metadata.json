@@ -1,0 +1,23 @@
+[
+    {
+        "instance_id": "datasynth-deep-merge-001",
+        "task_title": "Fix deep merge for nested config files",
+        "problem_statement": "The function merge_configs() in config/merger.py overwrites nested dictionaries instead of deep-merging them. For example, merge_configs({'db': {'host': 'localhost', 'port': 5432}}, {'db': {'port': 5433}}) incorrectly returns {'db': {'port': 5433}}, losing the 'host' key. Expected behavior: nested dicts should be recursively merged so all keys are preserved unless explicitly overridden.",
+        "problem_statement_variant": "The config merger does not handle nested dictionaries correctly. When two configs share a nested key, the entire nested dict gets replaced instead of merged. Fix the merge behavior so nested config values are preserved.",
+        "hints": "Look at config/merger.py. The merge_configs() function uses dict.update() which overwrites nested dicts entirely. Consider a recursive approach that checks isinstance(value, dict) before deciding whether to recurse or overwrite.",
+        "repo": "datasynth",
+        "repo_path_or_url": "local/datasynth",
+        "FAIL_TO_PASS": "tests/test_merger.py::test_deep_merge_nested_dicts,tests/test_merger.py::test_deeply_nested_three_levels",
+        "PASS_TO_PASS": "tests/test_merger.py::test_shallow_merge,tests/test_merger.py::test_override_replaces_non_dict_with_dict,tests/test_merger.py::test_empty_override,tests/test_merger.py::test_empty_base",
+        "language": "Python",
+        "docker_file": ".helix/Dockerfile.helix",
+        "run_script": ".helix/run-tests-eval.sh",
+        "task_type": "bug_fix",
+        "task_category": "config",
+        "repo_category": "cli_tool",
+        "version": "1.0.0",
+        "container_mem": "512m",
+        "container_memswap": "512m",
+        "container_network_needed": "false"
+    }
+]
