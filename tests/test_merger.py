@@ -28,3 +28,9 @@ def test_empty_override():
 
 def test_empty_base():
     assert merge_configs({}, {"x": 1}) == {"x": 1}
+
+
+def test_override_replaces_dict_with_non_dict():
+    base = {"db": {"host": "localhost"}}
+    override = {"db": "sqlite:///local.db"}
+    assert merge_configs(base, override) == {"db": "sqlite:///local.db"}
